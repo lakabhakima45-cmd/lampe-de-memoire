@@ -1,0 +1,195 @@
+{
+ "walls": [
+  {
+   "id": "c17",
+   "seed": 7,
+   "i18n": {
+    "fr": {
+     "name": "Casemate n°17",
+     "sub": "Les femmes avant le départ"
+    },
+    "en": {
+     "name": "Casemate no. 17",
+     "sub": "The women before leaving"
+    },
+    "es": {
+     "name": "Casamata n.º 17",
+     "sub": "Las mujeres antes de partir"
+    },
+    "ar": {
+     "name": "الكازمات رقم 17",
+     "sub": "النساء قبل الرحيل"
+    }
+   },
+   "real": true
+  },
+  {
+   "id": "c18",
+   "seed": 23,
+   "i18n": {
+    "fr": {
+     "name": "Casemate n°18",
+     "sub": "Les otages et l’attente"
+    },
+    "en": {
+     "name": "Casemate no. 18",
+     "sub": "Hostages and waiting"
+    },
+    "es": {
+     "name": "Casamata n.º 18",
+     "sub": "Los rehenes y la espera"
+    },
+    "ar": {
+     "name": "الكازمات رقم 18",
+     "sub": "الرهائن والانتظار"
+    }
+   },
+   "real": false
+  },
+  {
+   "id": "c22",
+   "seed": 41,
+   "i18n": {
+    "fr": {
+     "name": "Casemate n°22",
+     "sub": "Les départs vers les camps"
+    },
+    "en": {
+     "name": "Casemate no. 22",
+     "sub": "Departures to the camps"
+    },
+    "es": {
+     "name": "Casamata n.º 22",
+     "sub": "Las salidas hacia los campos"
+    },
+    "ar": {
+     "name": "الكازمات رقم 22",
+     "sub": "الرحيل نحو المعسكرات"
+    }
+   },
+   "real": false
+  }
+ ],
+ "parcours": [
+  {
+   "id": "rennes",
+   "steps": [
+    "rennes",
+    "m1718",
+    "rennes5",
+    "ravens",
+    "aout",
+    "maman"
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Les femmes de Rennes",
+     "intro": "Suivez le chemin d’un groupe de résistantes, de leur arrivée au fort jusqu’à leur départ.",
+     "clues": [
+      "Trouvez le nom de la ville d’où elles venaient.",
+      "Cherchez une date corrigée : leur départ a été repoussé.",
+      "Retrouvez leurs noms : cinq noms écrits côte à côte, tout en bas du mur.",
+      "Dans la casemate des départs, trouvez le nom du camp.",
+      "Quand ont eu lieu les derniers départs ?",
+      "Avant de partir, à qui écrivaient-elles ?"
+     ],
+     "end": "Vous avez suivi le chemin de ces femmes : de Rennes au Fort de Romainville, puis vers Ravensbrück. Leurs mots sur les murs sont leurs dernières traces ici."
+    },
+    "en": {
+     "title": "The women from Rennes",
+     "intro": "Follow the path of a group of Resistance women, from their arrival at the fort to their departure.",
+     "clues": [
+      "Find the name of the town they came from.",
+      "Look for a corrected date: their departure was delayed.",
+      "Find their names: five names written side by side, at the very bottom of the wall.",
+      "In the departures casemate, find the name of the camp.",
+      "When did the last departures happen?",
+      "Before leaving, who did they write to?"
+     ],
+     "end": "You followed the path of these women: from Rennes to the Fort de Romainville, then to Ravensbrück. Their words on the walls are their last traces here."
+    },
+    "es": {
+     "title": "Las mujeres de Rennes",
+     "intro": "Sigue el camino de un grupo de resistentes, desde su llegada al fuerte hasta su salida.",
+     "clues": [
+      "Encuentra el nombre de la ciudad de donde venían.",
+      "Busca una fecha corregida: su salida se retrasó.",
+      "Encuentra sus nombres: cinco nombres escritos uno al lado del otro, abajo del todo en el muro.",
+      "En la casamata de las salidas, encuentra el nombre del campo.",
+      "¿Cuándo fueron las últimas salidas?",
+      "Antes de partir, ¿a quién escribían?"
+     ],
+     "end": "Has seguido el camino de estas mujeres: de Rennes al Fuerte de Romainville y luego a Ravensbrück. Sus palabras en los muros son sus últimas huellas aquí."
+    },
+    "ar": {
+     "title": "نساء رين",
+     "intro": "تتبّع طريق مجموعة من نساء المقاومة، من وصولهن إلى الحصن حتى رحيلهن.",
+     "clues": [
+      "ابحث عن اسم المدينة التي جئن منها.",
+      "ابحث عن تاريخ مصحَّح: تأجّل رحيلهن.",
+      "ابحث عن أسمائهن: خمسة أسماء مكتوبة جنبًا إلى جنب، في أسفل الجدار.",
+      "في كازمات الرحيل، ابحث عن اسم المعسكر.",
+      "متى كانت آخر عمليات الترحيل؟",
+      "قبل الرحيل، لمن كنّ يكتبن؟"
+     ],
+     "end": "لقد تتبّعت طريق هؤلاء النساء: من رين إلى حصن رومانفيل ثم إلى رافنسبروك. كلماتهن على الجدران هي آخر آثارهن هنا."
+    }
+   }
+  },
+  {
+   "id": "otages",
+   "steps": [
+    "p42",
+    "jours",
+    "marcel",
+    "adieu"
+   ],
+   "i18n": {
+    "fr": {
+     "title": "Les otages de 1942",
+     "intro": "Découvrez comment les otages vivaient l’attente, enfermés sans savoir ce qui les attendait.",
+     "clues": [
+      "Trouvez une initiale et une année.",
+      "Comment comptaient-ils les jours ?",
+      "Un prénom est abîmé : trouvez-le et aidez à le lire.",
+      "Trouvez un message d’adieu."
+     ],
+     "end": "Les otages vivaient dans l’attente. Les traits, les initiales et les adieux gravés sur les murs racontent cette attente."
+    },
+    "en": {
+     "title": "The hostages of 1942",
+     "intro": "Discover how the hostages lived through the waiting, locked up without knowing what was coming.",
+     "clues": [
+      "Find an initial and a year.",
+      "How did they count the days?",
+      "A first name is damaged: find it and help read it.",
+      "Find a farewell message."
+     ],
+     "end": "The hostages lived in waiting. The marks, the initials and the farewells on the walls tell the story of that wait."
+    },
+    "es": {
+     "title": "Los rehenes de 1942",
+     "intro": "Descubre cómo vivían la espera los rehenes, encerrados sin saber lo que les esperaba.",
+     "clues": [
+      "Encuentra una inicial y un año.",
+      "¿Cómo contaban los días?",
+      "Un nombre está dañado: encuéntralo y ayuda a leerlo.",
+      "Encuentra un mensaje de despedida."
+     ],
+     "end": "Los rehenes vivían en la espera. Las rayas, las iniciales y las despedidas grabadas en los muros cuentan esa espera."
+    },
+    "ar": {
+     "title": "رهائن سنة 1942",
+     "intro": "اكتشف كيف عاش الرهائن الانتظار، محتجزين دون أن يعرفوا ما ينتظرهم.",
+     "clues": [
+      "ابحث عن حرف أول وسنة.",
+      "كيف كانوا يعدّون الأيام؟",
+      "اسم تالف: ابحث عنه وساعد على قراءته.",
+      "ابحث عن رسالة وداع."
+     ],
+     "end": "عاش الرهائن في الانتظار. والخطوط والأحرف الأولى ورسائل الوداع المحفورة على الجدران تروي هذا الانتظار."
+    }
+   }
+  }
+ ]
+}
