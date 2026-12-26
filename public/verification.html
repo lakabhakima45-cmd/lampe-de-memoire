@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lampe de mémoire</title>
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<main id="contenu" tabindex="-1">
+<section class="band"><div class="wrap"><div class="pagehead"><p class="note" data-i18n="f3_kicker"></p><h1 data-i18n="verif_title"></h1><p class="lead" data-i18n="verif_lead"></p></div>
+<ol class="vsteps" id="vsteps"></ol></div></section>
+<section class="band alt"><div class="wrap"><h2 data-i18n="verif_labels_h" style="margin-bottom:14px"></h2><div class="vgrid" id="vlabels"></div></div></section>
+<section class="band"><div class="wrap"><h2 data-i18n="verif_roles_h" style="margin-bottom:14px"></h2><div class="vgrid" id="vroles"></div></div></section>
+<section class="band alt"><div class="wrap"><div class="honest"><h2 data-i18n="verif_true_h" style="font-size:26px;margin-bottom:8px"></h2><p data-i18n="verif_true"></p>
+<div class="row" style="margin-top:14px"><a class="btn p" href="/sources" data-i18n="carnet_sources"></a><a class="btn" href="/historien/" data-i18n="nav_hist"></a></div></div></div></section>
+</main>
+<script src="/assets/i18n.js"></script><script src="/assets/common.js"></script>
+<script>
+{ const draw = () => {
+  document.getElementById('vsteps').innerHTML = T('verif_steps').map(s => `<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
+  const lk = ['verifie', 'ia', 'famille', 'inconnu'];
+  document.getElementById('vlabels').innerHTML = T('verif_labels').map((s, i) => `<div class="vcard"><span class="label l-${lk[i]}" style="align-self:flex-start">${esc(s[0])}</span><span>${esc(s[1])}</span></div>`).join('');
+  document.getElementById('vroles').innerHTML = T('verif_roles').map(s => `<div class="vcard"><b>${esc(s[0])}</b><span class="note" style="font-size:15px">${esc(s[1])}</span></div>`).join('');
+}; addEventListener('langchange', draw); draw(); }
+</script>
+</body>
+</html>

@@ -33,32 +33,170 @@
 .srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:13px}
 .srow .bar{background:#D9CBB4;height:8px}.srow .bar i{background:var(--acc2)}
 .srow.win{font-weight:700}
+/* plan du fort */
+.plan{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.plan svg{width:100%;height:auto}
+.plan svg .cas{cursor:pointer}
+.plan svg .cas circle{fill:#26221E;stroke:#E0972B;stroke-width:2}
+.plan svg .cas.on circle{fill:#E0972B}
+.plan svg .cas text{fill:#F2EADC;font:600 13px Inter,sans-serif}
+.plan svg .cas.on text{fill:#1E1B18}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.tab{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.tab[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tab b{font-family:Lora,serif;font-size:18px}.tab span{font-size:14px;color:var(--muted)}
+.tab .prog{height:6px;border-radius:3px;background:#3A332C;overflow:hidden;margin-top:4px}.tab .prog i{display:block;height:100%;background:var(--acc)}
+@media(max-width:700px){.plan{grid-template-columns:minmax(0,1fr)}.plan svg{max-width:260px}}
+/* histoire guidée */
+.story{background:#2A2017;border:1px solid var(--acc);border-radius:12px;padding:12px 16px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.story .clue{flex:1 1 260px;font-size:17px}.story .clue b{color:var(--acc)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:5px;background:#3A332C}.dots i.done{background:var(--acc)}
+.storycard{background:#fff;border:1px solid #E3D6C0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.banner{background:#E7F1E8;border-inline-start:5px solid var(--ok);border-radius:8px;padding:10px 12px;font-size:15px}
+.banner.end{background:#FBEBD3;border-color:var(--acc2)}
+/* avant / aujourd'hui */
+.ba{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:56/30;background:#111}
+.ba canvas{position:absolute;inset:0;width:100%;height:100%}
+.ba .lab{position:absolute;z-index:2;bottom:8px;font-size:12px;font-weight:700;background:rgba(20,17,14,.8);color:#F2EADC;padding:3px 8px;border-radius:6px}
+.ba .l1{left:8px}.ba .l2{right:8px}
+.ba .line{position:absolute;z-index:2;top:0;bottom:0;width:3px;background:#F2EADC;transform:translateX(-50%);pointer-events:none}
+.drawer input[type=range]{width:100%;min-height:32px;padding:0;accent-color:#B8611A}
+.readbox{background:#fff;border:1px dashed #B8611A;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.readbox .partial{font-family:Lora,serif;font-style:italic;font-size:26px;letter-spacing:2px;color:#1E1B18}
+.todo{display:flex;flex-wrap:wrap;gap:8px}
+.todo button{background:none;border:1px dashed var(--acc);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-family:Lora,serif;font-style:italic}
 </style>
 </head>
 <body>
 <main id="contenu" tabindex="-1"><section class="band" style="padding-top:28px"><div class="wrap">
-  <div class="pagehead" style="margin-bottom:16px"><h1 data-i18n="wall_title" style="font-size:clamp(28px,3.6vw,40px)"></h1></div>
+  <div class="pagehead" style="margin-bottom:12px"><h1 id="wallTitle" style="font-size:clamp(28px,3.6vw,40px)"></h1><p class="note" id="wallSub"></p><span class="wallnote" id="wallNote"></span></div>
+  <div class="plan">
+    <svg viewBox="0 0 240 170" role="img" id="planSvg"><title data-i18n="plan_h"></title>
+      <polygon points="120,10 228,70 190,160 50,160 12,70" fill="#1E1B18" stroke="#5a5148" stroke-width="3"/>
+      <polygon points="120,40 196,82 168,140 72,140 44,82" fill="none" stroke="#3A332C" stroke-width="2" stroke-dasharray="4 4"/>
+      <g id="planCas"></g>
+    </svg>
+    <div><h2 data-i18n="plan_h" style="font-size:22px;margin-bottom:4px"></h2><p class="note" data-i18n="plan_p" style="margin-bottom:10px"></p><div class="tabs" role="tablist" id="tabs"></div></div>
+  </div>
+  <div class="story" id="story" hidden></div>
   <div class="wallbox">
     <canvas id="wall" tabindex="0" role="application" data-i18n-aria="wall_alt"></canvas>
     <div class="hud"><span class="chip" id="cnt" aria-live="polite"></span></div>
     <span class="chip hint" id="hint" data-i18n="wall_hint"></span>
   </div>
-  <div class="row" style="margin:14px 0 6px"><button class="btn" id="allLight" aria-pressed="false"></button><span class="note" data-i18n="wall_kbd"></span></div>
+  <div class="row" style="margin:14px 0 6px"><button class="btn p" id="storyBtn" data-i18n="story_btn"></button><button class="btn" id="carnetBtn" data-i18n="carnet_btn"></button><button class="btn" id="allLight" aria-pressed="false"></button><span class="note" data-i18n="wall_kbd"></span></div>
   <h2 class="sr" data-i18n="wall_list"></h2>
   <div class="found" id="foundList"></div>
-  <p class="note" style="margin-top:14px" data-i18n="wall_note"></p>
+  <div style="margin-top:22px"><h2 data-i18n="todo_h" style="font-size:22px;margin-bottom:4px"></h2><p class="note" data-i18n="todo_p" style="margin-bottom:8px"></p><div class="todo" id="todo"></div></div>
+  <p class="note" style="margin-top:18px" data-i18n="wall_note"></p>
   <p class="err" id="err" role="alert"></p>
 </div></section></main>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle"><button class="close" id="dClose" data-i18n-aria="f_close">×</button><div class="in" id="dIn"></div></aside>
 <script src="/assets/i18n.js"></script><script src="/assets/common.js"></script><script src="/assets/wall.js"></script>
 <script>
 {
-  let MS = [], wall = null, cur = null, lastFocus = null, allOn = false;
+  let MS = [], WALLS = [], STORIES = [], wall = null, cur = null, lastFocus = null, allOn = false, curWall = 'c17';
   const dr = document.getElementById('drawer'), dIn = document.getElementById('dIn');
   const tr = m => m.i18n[LANG()] || m.i18n.fr;
+  const $ = id => document.getElementById(id);
+  // progression gardée dans ce navigateur seulement
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('lampe_' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('lampe_' + k, JSON.stringify(v)); } catch {} } };
+  let story = store.get('story', null); // { id, step }
+  const POS = { c17: [120, 40], c18: [196, 82], c22: [72, 140] };
+  const wallOf = id => (MS.find(m => m.id === id) || {}).wall;
+  const wallName = w => { const x = WALLS.find(v => v.id === w); return x ? (x.i18n[LANG()] || x.i18n.fr) : { name: w, sub: '' }; };
+  function drawPlan() {
+    $('planCas').innerHTML = WALLS.map(w => { const [x, y] = POS[w.id] || [120, 90]; return `<g class="cas${w.id === curWall ? ' on' : ''}" data-w="${w.id}" tabindex="-1"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 4}" text-anchor="middle">${w.id.slice(1)}</text></g>`; }).join('');
+    $('tabs').innerHTML = WALLS.map(w => { const n = wallName(w.id), list = MS.filter(m => m.wall === w.id), f = list.filter(m => wall && wall.found.has(m.id)).length;
+      return `<button class="tab" role="tab" data-w="${w.id}" aria-selected="${w.id === curWall}"><b>${esc(n.name)}</b><span>${esc(n.sub)}</span><span>${f} / ${list.length} ${esc(T('plan_found'))}</span><span class="prog"><i style="width:${list.length ? f / list.length * 100 : 0}%"></i></span></button>`; }).join('');
+    const n = wallName(curWall); $('wallTitle').textContent = n.name; $('wallSub').textContent = n.sub;
+    const wr = (WALLS.find(v => v.id === curWall) || {}).real; $('wallNote').textContent = T(wr ? 'wall_real' : 'wall_demo'); $('wallNote').className = 'wallnote' + (wr ? '' : ' demo');
+    document.title = n.name + ' · ' + T('brand_a') + ' ' + T('brand_b');
+  }
+  function goWall(w) {
+    if (!WALLS.find(v => v.id === w)) return; curWall = w; store.set('wall', w);
+    const s = WALLS.find(v => v.id === w).seed; wall.setWall(MS.filter(m => m.wall === w), s); updFound(); drawStory();
+  }
+  $('tabs').onclick = e => { const b = e.target.closest('[data-w]'); if (b) goWall(b.dataset.w); };
+  $('planCas').onclick = e => { const b = e.target.closest('[data-w]'); if (b) goWall(b.dataset.w); };
+  function drawTodo() {
+    $('todo').innerHTML = MS.filter(m => m.damaged).map(m => `<button data-m="${esc(m.id)}" title="${esc(wallName(m.wall).name)}">${esc(m.damaged)}</button>`).join('');
+  }
+  $('todo').onclick = e => { const b = e.target.closest('button'); if (!b) return; const w = wallOf(b.dataset.m); if (w !== curWall) goWall(w); openFiche(b.dataset.m); };
+  // ----- histoire guidée
+  const S = () => story && STORIES.find(s => s.id === story.id);
+  const st = s => s.i18n[LANG()] || s.i18n.fr;
+  function drawStory() {
+    const box = $('story'), s = S();
+    if (!s || story.step >= s.steps.length) { box.hidden = true; return; }
+    const target = s.steps[story.step], tw = wallOf(target);
+    box.hidden = false;
+    box.innerHTML = `<div class="dots" aria-hidden="true">${s.steps.map((_, i) => `<i class="${i < story.step ? 'done' : ''}"></i>`).join('')}</div>
+      <p class="clue" aria-live="polite"><b>${esc(st(s).title)} · ${esc(T('story_step'))} ${story.step + 1}/${s.steps.length}</b><br>${esc(st(s).clues[story.step])}</p>
+      ${tw !== curWall ? `<button class="btn p" id="sGo">${esc(T('story_go'))} ${esc(wallName(tw).name)}</button>` : `<button class="btn" id="sHint">${esc(T('story_hint'))}</button>`}
+      <button class="btn" id="sQuit">${esc(T('story_quit'))}</button>`;
+    if ($('sGo')) $('sGo').onclick = () => goWall(tw);
+    if ($('sHint')) $('sHint').onclick = () => { wall.hint(target); $('wall').focus({ preventScroll: true }); };
+    $('sQuit').onclick = () => { story = null; store.set('story', null); drawStory(); };
+  }
+  function openStories() {
+    dIn.innerHTML = `<p class="eb">${esc(T('story_btn'))}</p><h2 id="dTitle">${esc(T('story_h'))}</h2><p class="note">${esc(T('story_p'))}</p>
+      ${STORIES.map(s => `<div class="storycard"><h3 style="font-size:20px">${esc(st(s).title)}</h3><p>${esc(st(s).intro)}</p><p class="note">${s.steps.length} ${esc(T('story_steps'))} · ${[...new Set(s.steps.map(wallOf))].map(w => esc(wallName(w).name)).join(', ')}</p><button class="btn p" data-s="${s.id}">${esc(T('story_start'))}</button></div>`).join('')}`;
+    openDrawer();
+    dIn.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { story = { id: b.dataset.s, step: 0 }; store.set('story', story); closeDrawer(); const tw = wallOf(S().steps[0]); if (tw !== curWall) goWall(tw); else drawStory(); $('story').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  }
+  $('storyBtn').onclick = openStories;
+  // appelée à l'ouverture d'une fiche : avance l'histoire si c'est le bon message
+  function storyCheck(id) {
+    const s = S(); if (!s || story.step >= s.steps.length) return '';
+    if (s.steps[story.step] !== id) return '';
+    story.step++; store.set('story', story); drawStory();
+    if (story.step >= s.steps.length) { const html = `<div class="banner end" role="status"><b>${esc(T('story_done'))} : ${esc(st(s).title)}</b><br>${esc(st(s).end)}<br><button class="btn p" id="sAgain" style="margin-top:8px">${esc(T('story_again'))}</button></div>`; story = null; store.set('story', null); return html; }
+    return `<div class="banner" role="status"><b>${esc(T('story_ok'))}</b><br>${esc(st(s).clues[story.step])}</div>`;
+  }
+  let lastN = -1, lastChime = 0;
+  function onFound() {
+    updFound(); const n = wall.found.size;
+    if (lastN >= 0 && n > lastN && window.SND && Date.now() - lastChime > 600) { lastChime = Date.now(); SND.chime(); }
+    lastN = n;
+    if (n >= MS.length && !store.get('allDone', false)) { store.set('allDone', true); setTimeout(openCarnet, 900); }
+  }
+  const fmtDate = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString(LANG() === 'ar' ? 'ar' : LANG(), { day: 'numeric', month: 'long', year: 'numeric' }); } catch { return d; } };
+  function checkBox(m) {
+    const c = m.check;
+    if (m.real) return `<div class="chk ok"><b>✓ ${esc(T('chk_by'))} ${esc(c ? c.by : '')}${c ? ' · ' + esc(T('chk_on')) + ' ' + esc(fmtDate(c.date)) : ''}</b>
+      ${m.source ? `<span>${esc(T('chk_src'))} : <a href="${esc(m.source.u)}" target="_blank" rel="noopener" lang="fr">${esc(m.source.t)} ↗</a></span>` : ''}
+      <span class="note" style="color:#5E554B">${esc(T('chk_recon'))}</span><a href="/verification">${esc(T('chk_how'))} →</a></div>`;
+    return `<div class="chk demo"><b>${esc(T('f_example'))}</b><span>${esc(T('chk_demo'))}</span>
+      ${c ? `<span class="note" style="color:#5E554B">${esc(T('chk_demo_by'))} ${esc(c.by)} (${esc(fmtDate(c.date))})</span>` : ''}<a href="/verification">${esc(T('chk_how'))} →</a></div>`;
+  }
+  function openCarnet() {
+    const F = wall ? wall.found : new Set(), done = MS.filter(m => F.has(m.id));
+    dIn.innerHTML = `${done.length >= MS.length ? `<div class="banner end">${esc(T('carnet_all'))}</div>` : ''}<h2 id="dTitle">${esc(T('carnet_h'))}</h2><p class="note" style="color:#5E554B">${esc(T('carnet_p'))}</p>
+      ${WALLS.map(w => { const l = MS.filter(m => m.wall === w.id), f = l.filter(m => F.has(m.id)).length; return `<div class="carnet-w"><b>${esc(wallName(w.id).name)}</b><span class="note" style="color:#5E554B">${f} / ${l.length} ${esc(T('plan_found'))}</span><span class="prog"><i style="width:${l.length ? f / l.length * 100 : 0}%"></i></span></div>`; }).join('')}
+      <h3 style="font-size:19px">${esc(T('carnet_list'))}</h3>
+      ${done.length ? `<ul class="carnet-l">${done.map(m => `<li><span>${esc(tr(m).title)}</span><small>${esc(wallName(m.wall).name)}${m.real ? ' · ' + esc(T('f_real')) : ''}</small></li>`).join('')}</ul>` : `<p class="note" style="color:#5E554B">${esc(T('carnet_none'))}</p>`}
+      <div class="readbox"><h3 style="font-size:19px">${esc(T('mot_h'))}</h3><p class="note" style="color:#5E554B">${esc(T('mot_p'))}</p>
+      <form id="motForm" style="display:flex;flex-direction:column;gap:8px"><label for="motFor" class="note" style="color:#2A2420;font-weight:600">${esc(T('mot_for'))}</label>
+      <select id="motFor">${(done.length ? done : MS).map(m => `<option value="${esc(m.id)}">${esc(tr(m).title)} · ${esc(wallName(m.wall).name)}</option>`).join('')}</select>
+      <label class="sr" for="motIn">${esc(T('mot_ph'))}</label><textarea id="motIn" rows="3" maxlength="600" required placeholder="${esc(T('mot_ph'))}" dir="auto"></textarea>
+      <button class="btn p" type="submit">${esc(T('mot_send'))}</button></form><p id="motOk" role="status" style="font-weight:600;color:#2F6B3E"></p></div>
+      <div class="row"><a class="btn" href="/sources">${esc(T('carnet_sources'))}</a><a class="btn" href="/verification">${esc(T('carnet_verif'))}</a></div>`;
+    openDrawer();
+    $('motForm').onsubmit = async e => {
+      e.preventDefault(); const v = $('motIn').value.trim(); if (!v) return; const b = e.target.querySelector('button'); b.disabled = true;
+      try { const r = await api('/api/contributions', { method: 'POST', body: { msg: $('motFor').value, type: 'souvenir', text: `${I18N.fr.mot_pre} : ${v}` } });
+        $('motOk').textContent = r.assigned ? `${T('mot_ok')} ${r.assigned}.` : T('p_after'); $('motIn').value = ''; }
+      catch (err) { $('motOk').textContent = err.message; }
+      b.disabled = false;
+    };
+  }
+  $('carnetBtn').onclick = openCarnet;
   function updFound() {
-    document.getElementById('cnt').textContent = T('wall_found') + (wall ? wall.found.size : 0) + ' / ' + MS.length;
-    document.getElementById('foundList').innerHTML = MS.filter(m => wall && wall.found.has(m.id)).map(m => `<button data-m="${esc(m.id)}">${esc(tr(m).title)}</button>`).join('');
+    const here = MS.filter(m => m.wall === curWall);
+    document.getElementById('cnt').textContent = T('wall_found') + (wall ? here.filter(m => wall.found.has(m.id)).length : 0) + ' / ' + here.length;
+    document.getElementById('foundList').innerHTML = here.filter(m => wall && wall.found.has(m.id)).map(m => `<button data-m="${esc(m.id)}">${esc(tr(m).title)}</button>`).join('');
+    if (wall) { store.set('found', [...wall.found]); drawPlan(); }
     document.getElementById('allLight').textContent = T(allOn ? 'wall_all_off' : 'wall_all_on');
   }
   document.getElementById('foundList').onclick = e => { const b = e.target.closest('button'); if (b) openFiche(b.dataset.m); };
@@ -71,17 +209,35 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && dr.classList.contains('on')) closeDrawer(); });
 
   function openFiche(id) {
-    cur = id; const m = MS.find(x => x.id === id), t = tr(m), L = T('labels');
-    dIn.innerHTML = `<p class="eb">${esc(T('f_record'))}</p><h2 id="dTitle">${esc(t.title)}</h2>
+    cur = id; const m = MS.find(x => x.id === id), t = tr(m), L = T('labels'), banner = storyCheck(id);
+    dIn.innerHTML = `${banner}<p class="eb">${esc(wallName(m.wall).name)} · ${esc(T('f_record').split('·')[0].trim())}</p><h2 id="dTitle">${esc(t.title)}</h2>
     <div class="row"><span class="label l-${esc(m.label)}">${esc(L[m.label])}</span><span class="note">${esc(T(m.real ? 'f_real' : 'f_example'))}</span></div>
     <p style="font-size:17px;line-height:1.65">${esc(t.story)}</p>
+    ${checkBox(m)}
     <div class="row"><button class="btn p" id="listen">${esc(T('f_listen'))}</button><span class="note" id="lst" aria-live="polite"></span></div>
+    <h3 style="font-size:19px;margin-top:6px">${esc(T('ba_h'))}</h3>
+    <div class="ba" id="ba" role="img" aria-label="${esc(T('ba_alt'))}"><span class="lab l1">${esc(T('ba_then'))}</span><span class="lab l2">${esc(T('ba_now'))}</span><span class="line" id="baLine"></span></div>
+    <label class="note"><span>${esc(T('ba_help'))}</span><input type="range" id="baRange" min="0" max="100" value="50" aria-label="${esc(T('ba_h'))}"></label>
+    ${m.damaged ? `<div class="readbox"><h3 style="font-size:19px">${esc(T('read_h'))}</h3><p class="partial" dir="ltr">${esc(m.damaged)}</p><p class="note">${esc(T('read_p'))}</p>
+      <form id="readForm" class="row"><label class="sr" for="readIn">${esc(T('read_ph'))}</label><input type="text" id="readIn" placeholder="${esc(T('read_ph'))}" required maxlength="80" style="flex:1 1 160px" dir="auto"><button class="btn p" type="submit">${esc(T('read_send'))}</button></form><p id="readOk" role="status" style="font-weight:600;color:#2F6B3E"></p></div>` : ''}
     <h3 style="font-size:19px;margin-top:6px">${esc(T('f_added'))}</h3>
     <div style="display:flex;flex-direction:column;gap:8px">${m.contributions.length ? m.contributions.map(c => `<div class="contrib"><span class="label l-${esc(c.label)}">${esc(L[c.label] || c.label)}</span><div dir="auto">${esc(c.text)}</div></div>`).join('') : `<p class="note">${esc(T('f_none'))}</p>`}</div>
     <button class="btn" id="addInfo">${esc(T('f_add'))}</button>`;
     openDrawer();
     document.getElementById('listen').onclick = () => speak(t.title + '. ' + t.story);
     document.getElementById('addInfo').onclick = () => openForm(id);
+    if ($('sAgain')) $('sAgain').onclick = openStories;
+    // avant / aujourd'hui
+    const { then, now } = wall.snapshot(m), ba = $('ba'); then.style.zIndex = 1; ba.prepend(now); ba.prepend(then);
+    const setBa = v => { then.style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('baLine').style.left = v + '%'; };
+    $('baRange').oninput = e => setBa(+e.target.value); setBa(50);
+    if ($('readForm')) $('readForm').onsubmit = async e => {
+      e.preventDefault(); const v = $('readIn').value.trim(); if (!v) return; const b = e.target.querySelector('button'); b.disabled = true;
+      try { const r = await api('/api/contributions', { method: 'POST', body: { msg: id, type: 'lecture', text: `${I18N.fr.read_pre} « ${m.damaged} » (${wallName(m.wall).name}) : ${v}` } });
+        $('readOk').textContent = r.assigned ? `${T('read_ok')} ${r.assigned}.` : T('p_after'); $('readIn').value = ''; }
+      catch (err) { $('readOk').textContent = err.message; }
+      b.disabled = false;
+    };
   }
   function speak(text) { const el = document.getElementById('lst'); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = T('_voice'); u.rate = .95; u.onend = () => el.textContent = ''; speechSynthesis.speak(u); el.textContent = T('f_playing'); } catch { el.textContent = T('f_novoice'); } }
 
@@ -130,13 +286,18 @@
 
   async function load() {
     try {
-      MS = await api('/api/messages');
-      if (!wall) wall = makeWall(document.getElementById('wall'), MS, { onFound: updFound, onOpen: m => openFiche(m.id) });
+      const [ms, content] = await Promise.all([api('/api/messages'), api('/api/content')]);
+      MS = ms; WALLS = content.walls; STORIES = content.parcours;
+      const want = location.hash.slice(1); curWall = WALLS.find(w => w.id === want) ? want : (WALLS.find(w => w.id === store.get('wall')) ? store.get('wall') : 'c17');
+      const s = WALLS.find(w => w.id === curWall).seed;
+      if (!wall) { wall = makeWall(document.getElementById('wall'), MS.filter(m => m.wall === curWall), { seed: s, onFound: onFound, onOpen: m => openFiche(m.id) }); store.get('found', []).forEach(i => wall.found.add(i)); lastN = wall.found.size; }
       wall.markNew(MS.filter(m => m.contributions.length).map(m => m.id));
-      updFound();
+      if (story && !S()) story = null;
+      updFound(); drawTodo(); drawStory();
+      if (location.hash === '#histoire') openStories();
     } catch { document.getElementById('err').textContent = T('offline'); }
   }
-  addEventListener('langchange', () => { updFound(); if (cur && dr.classList.contains('on') && document.getElementById('addInfo')) openFiche(cur); });
+  addEventListener('langchange', () => { if (wall) { drawTodo(); drawStory(); } updFound(); if (cur && dr.classList.contains('on') && document.getElementById('addInfo')) openFiche(cur); });
   load(); updFound();
 }
 </script>

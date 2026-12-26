@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const UPLOADS = path.join(ROOT, 'data', 'uploads');
 const MESSAGES = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'messages.json'), 'utf8'));
+const CONTENT = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'content.json'), 'utf8'));
 const LABELS = ['verifie', 'ia', 'inconnu', 'famille'];
 const TYPES = ['commentaire', 'correction', 'souvenir', 'document', 'lecture'];
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.pdf': 'application/pdf' };
@@ -118,6 +119,7 @@ function createApp({ dbFile = process.env.DB_FILE || path.join(ROOT, 'data', 'la
     const p = url.pathname, M = req.method;
     let m;
 
+    if (p === '/api/content' && M === 'GET') return send(res, 200, CONTENT);
     if (p === '/api/messages' && M === 'GET') {
       const pub = db.prepare("SELECT id, msg, type, text, label, decided_at FROM contributions WHERE status = 'publiée' ORDER BY decided_at").all();
       return send(res, 200, MESSAGES.map(x => ({ ...x, contributions: pub.filter(c => c.msg === x.id) })));

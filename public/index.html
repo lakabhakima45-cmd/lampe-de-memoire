@@ -8,14 +8,29 @@
 </head>
 <body>
 <main id="contenu" tabindex="-1">
-  <section class="band"><div class="wrap hero">
-    <div class="txt">
-      <h1 data-i18n="home_title"></h1>
+  <section class="hero3d">
+    <div class="h3txt">
+      <p class="note" data-i18n="f3_kicker"></p>
+      <h1><span data-i18n="brand_a"></span> <i data-i18n="brand_b"></i></h1>
       <p class="lead" data-i18n="home_lead" style="color:var(--ink);font-family:Lora,serif;font-style:italic"></p>
-      <p class="lead" data-i18n="home_p"></p>
-      <div class="row"><a class="btn p" href="/mur" data-i18n="home_go"></a><a class="btn" href="/fonctionnement" data-i18n="home_how"></a></div>
+      <canvas id="hero" class="herowall" role="img" data-i18n-aria="wall_alt"></canvas>
+      <p class="note" data-i18n="f3_drag"></p>
     </div>
-    <div class="wallfig"><canvas id="hero" role="img" data-i18n-aria="wall_alt"></canvas></div>
+    <aside class="h3panel">
+      <a class="btn p big" href="/mur" data-i18n="home_go"></a>
+      <blockquote><p data-i18n="f3_q"></p><footer data-i18n="f3_sign"></footer></blockquote>
+      <ol class="h3steps">
+        <li><b data-i18n="f3_s1h"></b><span data-i18n="f3_s1"></span></li>
+        <li><b data-i18n="f3_s2h"></b><span data-i18n="f3_s2"></span></li>
+        <li><b data-i18n="f3_s3h"></b><span data-i18n="f3_s3"></span></li>
+      </ol>
+      <h2 data-i18n="f3_cas" style="font-size:22px"></h2>
+      <div class="h3cas" id="h3cas"></div>
+    </aside>
+  </section>
+  <section class="band alt"><div class="wrap split" style="align-items:center">
+    <div><h2 data-i18n="home_verif_h" style="font-size:clamp(26px,3vw,34px)"></h2><p class="lead" data-i18n="home_verif" style="margin-top:8px"></p></div>
+    <div class="row"><a class="btn p" href="/verification" data-i18n="chk_how"></a><a class="btn" href="/sources" data-i18n="carnet_sources"></a></div>
   </div></section>
 
   <section class="band paper"><div class="wrap">
@@ -27,6 +42,12 @@
     </div>
   </div></section>
 
+  <section class="band alt"><div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="pagehead" style="margin-top:28px"><h2 data-i18n="home_more_h"></h2></div>
+    <div class="grid" id="more"></div>
+    <div class="row" style="margin-top:20px"><a class="btn p" href="/mur" data-i18n="home_go"></a><a class="btn" href="/mur#histoire" data-i18n="story_btn"></a></div>
+  </div></section>
   <section class="band"><div class="wrap">
     <div class="pagehead"><h2 data-i18n="who_h"></h2></div>
     <div class="grid">
@@ -50,7 +71,18 @@
 {
   const drawLabels = () => { document.getElementById('labels').innerHTML = Object.entries(T('labels')).map(([k, v]) => `<span class="label l-${k}" style="font-size:16px;padding:8px 16px">${esc(v)}</span>`).join(''); };
   addEventListener('langchange', drawLabels); drawLabels();
-  fetch('/api/messages').then(r => r.json()).then(ms => makeWall(document.getElementById('hero'), ms, { auto: true })).catch(() => makeWall(document.getElementById('hero'), [], { auto: true }));
+  let N = { m: 21, w: 3, s: 2 };
+  const drawMore = () => {
+    document.getElementById('more').innerHTML = T('home_more').map(([a, b]) => `<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('');
+    document.getElementById('stats').innerHTML = [[N.m, 'stat_msgs'], [N.w, 'stat_walls'], [N.s, 'stat_stories']].map(([n, k]) => `<div><b>${n}</b><span>${esc(T(k))}</span></div>`).join('');
+  };
+  addEventListener('langchange', drawMore); drawMore();
+  Promise.all([fetch('/api/messages').then(r => r.json()), fetch('/api/content').then(r => r.json())]).then(([m, c]) => { N = { m: m.length, w: c.walls.length, s: c.parcours.length }; drawMore(); }).catch(() => {});
+  fetch('/api/messages').then(r => r.json()).then(ms => makeWall(document.getElementById('hero'), ms.filter(m => m.wall === 'c17'), { auto: true, seed: 7 })).catch(() => makeWall(document.getElementById('hero'), [], { auto: true }));
+  let WALLS = [];
+  const drawCas = () => { document.getElementById('h3cas').innerHTML = WALLS.map(w => { const n = w.i18n[LANG()] || w.i18n.fr; return `<a class="cas" href="/mur#${esc(w.id)}"><b>${esc(n.name)}</b><span>${esc(n.sub)}</span></a>`; }).join(''); };
+  addEventListener('langchange', drawCas);
+  fetch('/api/content').then(r => r.json()).then(c => { WALLS = c.walls; drawCas(); }).catch(() => {});
 }
 </script>
 </body>

@@ -20,7 +20,12 @@
  </div>
 </div>
 <p class="note" style="margin-top:24px" data-i18n="hist_note"></p></div></section>
+<section class="band alt"><div class="wrap"><h2 data-i18n="tl_h" style="margin-bottom:18px"></h2><ol class="tl" id="tl"></ol></div></section>
+<style>.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;position:relative}
+.tl li{background:var(--panel2);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tl b{font-family:Lora,serif;font-size:20px;color:var(--acc)}</style>
 </main>
 <script src="/assets/i18n.js"></script><script src="/assets/common.js"></script>
+<script>{const d=()=>{document.getElementById('tl').innerHTML=T('tl').map(([y,t])=>`<li><b>${esc(y)}</b><span>${esc(t)}</span></li>`).join('')};addEventListener('langchange',d);d();}</script>
 </body>
 </html>

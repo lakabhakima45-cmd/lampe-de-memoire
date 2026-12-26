@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La lampe de mémoire</title>
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<main id="contenu" tabindex="-1">
+<section class="band"><div class="wrap"><div class="pagehead"><p class="note" data-i18n="f3_kicker"></p><h1 data-i18n="src_title"></h1><p class="lead" data-i18n="src_lead"></p></div>
+<div class="nums" id="nums"></div></div></section>
+<section class="band alt"><div class="wrap"><h2 data-i18n="src_online" style="margin-bottom:14px"></h2><div class="srcs" id="srcs"></div></div></section>
+<section class="band"><div class="wrap split">
+ <div class="card"><h2 data-i18n="src_books" style="font-size:26px"></h2><ul class="list"><li data-i18n="src_book1"></li><li data-i18n="src_book2"></li></ul></div>
+ <div class="card"><h2 data-i18n="src_photos_h" style="font-size:26px"></h2><p data-i18n="src_photos"></p><div class="row" style="margin-top:12px"><a class="btn p" href="/verification" data-i18n="chk_how"></a></div></div>
+</div></section>
+</main>
+<script src="/assets/i18n.js"></script><script src="/assets/common.js"></script>
+<script>
+{ const S = [{"t": "Thomas Fontaine, « Les graffiti de la casemate n° 17 du fort de Romainville. Résultats d’une enquête »", "u": "https://auschwitz.be/images/_expertises/fontaine.pdf"}, {"t": "Criminocorpus, exposition « La mémoire des murs » : le fort de Romainville", "u": "https://criminocorpus.org/fr/expositions/la-memoire-des-murs/le-fort-de-romainville-des-traces-du-camp-dinternement-aux-graffitis-de-la-casemate-n17/"}, {"t": "Mémoires en réseau, « Fort de Romainville »", "u": "https://memoires-en-reseau.org/en/fort-romainville.html"}, {"t": "Fondation de la Résistance, La Lettre n° 86", "u": "https://www.fondationresistance.org/wp-content/uploads/2025/05/LettreResistance086.pdf"}];
+  const draw = () => {
+  document.getElementById('nums').innerHTML = T('src_nums').map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
+  document.getElementById('srcs').innerHTML = S.map((s, i) => `<div class="src"><b lang="fr">${esc(s.t)}</b><span>${esc(T('src_desc')[i])}</span><a class="btn" href="${esc(s.u)}" target="_blank" rel="noopener">${esc(T('src_open'))} ↗</a></div>`).join('');
+}; addEventListener('langchange', draw); draw(); }
+</script>
+</body>
+</html>

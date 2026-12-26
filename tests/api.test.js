@@ -15,7 +15,10 @@ test('parcours complet : envoi, choix du valideur, validation, publication', asy
     return { status: r.status, data: await r.json().catch(() => null) };
   };
 
-  await t.test('les 9 messages du mur sont servis', async () => { const r = await call('/api/messages'); assert.equal(r.status, 200); assert.equal(r.data.length, 9); });
+  await t.test('chaque message réel a une source avec un lien et une vérification', async () => { const r = await call('/api/messages'); const real = r.data.filter(m => m.real); assert.ok(real.length >= 5); for (const m of real) { assert.ok(m.source && /^https:\/\//.test(m.source.u), m.id); assert.ok(m.check && m.check.by, m.id); assert.equal(m.wall, 'c17'); } });
+  await t.test('les 25 messages des 3 casemates sont servis', async () => { const r = await call('/api/messages'); assert.equal(r.status, 200); assert.equal(r.data.length, 25); assert.deepEqual([...new Set(r.data.map(m => m.wall))].sort(), ['c17', 'c18', 'c22']); });
+  await t.test('les casemates et les histoires à suivre sont servies, et chaque étape existe', async () => { const r = await call('/api/content'); const ms = (await call('/api/messages')).data.map(m => m.id); assert.equal(r.data.walls.length, 3); assert.equal(r.data.parcours.length, 2); for (const p of r.data.parcours) for (const s of p.steps) assert.ok(ms.includes(s), s); });
+  await t.test('une lecture proposée pour un message abîmé part en validation', async () => { const r = await call('/api/contributions', 'POST', { msg: 'marcel', type: 'lecture', text: 'Lecture proposée pour « Ma?cel D. » : je lis Marcelle D.' }); assert.equal(r.status, 201); assert.equal(r.data.status, 'en attente'); assert.ok(r.data.assigned); });
   let id;
   await t.test('une contribution est enregistrée « en attente » et confiée à Mme Durand', async () => {
     const r = await call('/api/contributions', 'POST', { msg: 'rennes', type: 'souvenir', text: 'Ma grand-mère faisait partie de ce groupe de femmes de Rennes, en 1944.' });

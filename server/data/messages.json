@@ -26,7 +26,173 @@
     "story": "كان من المقرر أن تغادر مجموعة من نساء المقاومة القادمات من رين إلى رافنسبروك يوم 17. تأجّل الرحيل يومًا واحدًا، وصحّح أحدهم التاريخ على الجدار."
    }
   },
-  "real": true
+  "real": true,
+  "wall": "c17",
+  "kind": "special",
+  "source": {
+   "t": "Criminocorpus, exposition « La mémoire des murs » : le fort de Romainville",
+   "u": "https://criminocorpus.org/fr/expositions/la-memoire-des-murs/le-fort-de-romainville-des-traces-du-camp-dinternement-aux-graffitis-de-la-casemate-n17/"
+  },
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-18"
+  }
+ },
+ {
+  "id": "rennes5",
+  "wall": "c17",
+  "graffiti": "Chauviré · Bonnavita · Nicolleti · Fournier · Deshayes",
+  "x": 640,
+  "y": 672,
+  "r": -0.015,
+  "size": 22,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": true,
+  "source": {
+   "t": "Mémoires en réseau, « Fort de Romainville »",
+   "u": "https://memoires-en-reseau.org/en/fort-romainville.html"
+  },
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-20"
+  },
+  "i18n": {
+   "fr": {
+    "title": "Cinq noms, côte à côte",
+    "story": "Cinq inscriptions voisines sur le même mur : Jeanne Chauviré, Andrée Bonnavita, Norma Nicolleti, Yvonne Fournier et Madeleine Deshayes. Ces résistantes arrivent de la centrale de Rennes le 6 avril 1944. Elles sont déportées à Ravensbrück le 18 avril 1944."
+   },
+   "en": {
+    "title": "Five names, side by side",
+    "story": "Five inscriptions next to each other on the same wall: Jeanne Chauviré, Andrée Bonnavita, Norma Nicolleti, Yvonne Fournier and Madeleine Deshayes. These Resistance women arrived from the Rennes prison on 6 April 1944. They were deported to Ravensbrück on 18 April 1944."
+   },
+   "es": {
+    "title": "Cinco nombres, uno al lado del otro",
+    "story": "Cinco inscripciones vecinas en el mismo muro: Jeanne Chauviré, Andrée Bonnavita, Norma Nicolleti, Yvonne Fournier y Madeleine Deshayes. Estas resistentes llegan de la prisión de Rennes el 6 de abril de 1944. Son deportadas a Ravensbrück el 18 de abril de 1944."
+   },
+   "ar": {
+    "title": "خمسة أسماء جنبًا إلى جنب",
+    "story": "خمس كتابات متجاورة على الجدار نفسه: جان شوفيريه، أندريه بونافيتا، نورما نيكوليتي، إيفون فورنييه ومادلين ديزاي. وصلت هؤلاء المقاومات من سجن رين في 6 أبريل 1944، ثم رُحّلن إلى رافنسبروك في 18 أبريل 1944."
+   }
+  }
+ },
+ {
+  "id": "weert",
+  "wall": "c17",
+  "graffiti": "Theo Spaas · John Hoovers · Weert",
+  "x": 230,
+  "y": 120,
+  "r": -0.04,
+  "size": 26,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": true,
+  "source": {
+   "t": "Thomas Fontaine, « Les graffiti de la casemate n° 17 du fort de Romainville. Résultats d’une enquête »",
+   "u": "https://auschwitz.be/images/_expertises/fontaine.pdf"
+  },
+  "check": {
+   "by": "Mme Keller",
+   "date": "2026-11-22"
+  },
+  "i18n": {
+   "fr": {
+    "title": "Deux jeunes Hollandais",
+    "story": "Deux Hollandais d’une vingtaine d’années, Theo Spaas et John Hoovers, ont écrit leurs noms et celui de leur ville, Weert. Comme beaucoup d’étrangers passés par le fort, ils avaient sans doute été arrêtés en essayant de passer la frontière espagnole."
+   },
+   "en": {
+    "title": "Two young Dutchmen",
+    "story": "Two Dutchmen in their twenties, Theo Spaas and John Hoovers, wrote their names and the name of their town, Weert. Like many foreigners held in the fort, they had probably been arrested while trying to cross the Spanish border."
+   },
+   "es": {
+    "title": "Dos jóvenes holandeses",
+    "story": "Dos holandeses de unos veinte años, Theo Spaas y John Hoovers, escribieron sus nombres y el de su ciudad, Weert. Como muchos extranjeros que pasaron por el fuerte, probablemente fueron detenidos al intentar cruzar la frontera española."
+   },
+   "ar": {
+    "title": "شابان هولنديان",
+    "story": "كتب هولنديان في العشرين من عمرهما تقريبًا، تيو سباس وجون هوفرز، اسميهما واسم مدينتهما فييرت. وكالكثير من الأجانب الذين مرّوا بالحصن، اعتُقلا على الأرجح وهما يحاولان عبور الحدود الإسبانية."
+   }
+  }
+ },
+ {
+  "id": "vacher",
+  "wall": "c17",
+  "graffiti": "A. Vacher",
+  "x": 840,
+  "y": 445,
+  "r": 0.05,
+  "size": 30,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": true,
+  "source": {
+   "t": "Thomas Fontaine, « Les graffiti de la casemate n° 17 du fort de Romainville. Résultats d’une enquête »",
+   "u": "https://auschwitz.be/images/_expertises/fontaine.pdf"
+  },
+  "check": {
+   "by": "M. Benali",
+   "date": "2026-11-24"
+  },
+  "i18n": {
+   "fr": {
+    "title": "Un otage",
+    "story": "Trois inscriptions d’otages ont été retrouvées dans la casemate n° 17. L’historien pense que l’une d’elles est sans doute celle d’Abel Vacher. « Sans doute » : la vérification n’est pas toujours certaine à 100 %, et on le dit."
+   },
+   "en": {
+    "title": "A hostage",
+    "story": "Three inscriptions by hostages were found in casemate no. 17. The historian thinks one of them is probably by Abel Vacher. “Probably”: checking is not always 100% certain, and we say so."
+   },
+   "es": {
+    "title": "Un rehén",
+    "story": "En la casamata n.º 17 se encontraron tres inscripciones de rehenes. El historiador cree que una de ellas es probablemente la de Abel Vacher. «Probablemente»: la verificación no siempre es segura al 100 %, y lo decimos."
+   },
+   "ar": {
+    "title": "رهينة",
+    "story": "عُثر في الكازمات رقم 17 على ثلاث كتابات لرهائن. ويرى المؤرّخ أن إحداها تعود على الأرجح إلى أبيل فاشيه. «على الأرجح»: التحقق ليس دائمًا مؤكدًا بنسبة 100٪، ونحن نقول ذلك."
+   }
+  }
+ },
+ {
+  "id": "crepy",
+  "wall": "c17",
+  "graffiti": "FTP Crépy-en-Valois",
+  "x": 960,
+  "y": 110,
+  "r": 0.03,
+  "size": 28,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": true,
+  "source": {
+   "t": "Fondation de la Résistance, La Lettre n° 86",
+   "u": "https://www.fondationresistance.org/wp-content/uploads/2025/05/LettreResistance086.pdf"
+  },
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-26"
+  },
+  "i18n": {
+   "fr": {
+    "title": "Neuf jeunes résistants",
+    "story": "Ce graffiti a été laissé par un groupe de neuf jeunes résistants FTP (Francs-tireurs et partisans) venus de Crépy-en-Valois, dans l’Oise. Ils sont arrivés ensemble au fort."
+   },
+   "en": {
+    "title": "Nine young Resistance fighters",
+    "story": "This graffiti was left by a group of nine young FTP Resistance fighters (Francs-tireurs et partisans) from Crépy-en-Valois, in the Oise. They arrived at the fort together."
+   },
+   "es": {
+    "title": "Nueve jóvenes resistentes",
+    "story": "Este grafiti lo dejó un grupo de nueve jóvenes resistentes FTP (Francs-tireurs et partisans) de Crépy-en-Valois, en el Oise. Llegaron juntos al fuerte."
+   },
+   "ar": {
+    "title": "تسعة مقاومين شبّان",
+    "story": "ترك هذه الكتابة فوج من تسعة مقاومين شبّان من «فرنك تيرور إي بارتيزان» قدموا من كريبي-أون-فالوا في منطقة الواز. وصلوا إلى الحصن معًا."
+   }
+  }
  },
  {
   "id": "courage",
@@ -55,7 +221,14 @@
     "story": "كلمة كُتبت لاستمداد القوة، أو لمنحها لمن سيأتي بعد ذلك."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text",
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-19",
+   "demo": true
+  }
  },
  {
   "id": "oubli",
@@ -84,7 +257,9 @@
     "story": "لا نعرف من كتب هذه الرسالة. البطاقة تقول ذلك بوضوح: نحن لا نخفي ما لا نعرفه."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text"
  },
  {
   "id": "liberte",
@@ -113,7 +288,10 @@
     "story": "قراءة اقترحها الذكاء الاصطناعي. الحروف الأخيرة تالفة، ولا يزال على مؤرّخ أن يتحقق منها."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text",
+  "damaged": "Lib?r??"
  },
  {
   "id": "rennes",
@@ -142,7 +320,9 @@
     "story": "أرسلت عائلة رسالة تتحدث عن هذا الرحيل، وتحققت منها المؤرّخة قبل نشرها."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text"
  },
  {
   "id": "vive",
@@ -171,7 +351,14 @@
     "story": "صرخة أمل ومقاومة، مكتوبة بقلم رصاص."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text",
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-19",
+   "demo": true
+  }
  },
  {
   "id": "maman",
@@ -200,7 +387,9 @@
     "story": "رسالة إلى أم. لا يزال كاتبها مجهولًا."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text"
  },
  {
   "id": "espoir",
@@ -229,7 +418,9 @@
     "story": "قراءة اقترحها الذكاء الاصطناعي، تحتاج إلى تحقق."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text"
  },
  {
   "id": "ml",
@@ -258,6 +449,399 @@
     "story": "أحرف أولى. لا نعرف بعد من كتبها."
    }
   },
-  "real": false
+  "real": false,
+  "wall": "c17",
+  "kind": "text",
+  "damaged": "M.?."
+ },
+ {
+  "id": "p42",
+  "wall": "c18",
+  "graffiti": "P. 1942",
+  "x": 250,
+  "y": 230,
+  "r": -0.06,
+  "size": 34,
+  "special": false,
+  "kind": "text",
+  "label": "inconnu",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« P. 1942 »",
+    "story": "Une initiale et une année. Peut-être un otage de 1942. Personne ne l’a encore identifié."
+   },
+   "en": {
+    "title": "“P. 1942”",
+    "story": "An initial and a year. Perhaps a hostage from 1942. Nobody has identified them yet."
+   },
+   "es": {
+    "title": "«P. 1942»",
+    "story": "Una inicial y un año. Quizá un rehén de 1942. Nadie lo ha identificado todavía."
+   },
+   "ar": {
+    "title": "«P. 1942»",
+    "story": "حرف أول وسنة. ربما رهينة من سنة 1942. لم يتعرّف عليه أحد بعد."
+   }
+  }
+ },
+ {
+  "id": "adieu",
+  "wall": "c18",
+  "graffiti": "Adieu ma Jeanne",
+  "x": 920,
+  "y": 215,
+  "r": 0.05,
+  "size": 32,
+  "special": false,
+  "kind": "text",
+  "label": "famille",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Adieu ma Jeanne »",
+    "story": "Un message d’adieu. Une famille pense reconnaître un parent : son témoignage a été vérifié avant d’être publié."
+   },
+   "en": {
+    "title": "“Farewell my Jeanne”",
+    "story": "A farewell message. A family thinks they recognise a relative: their testimony was checked before being published."
+   },
+   "es": {
+    "title": "«Adiós, mi Jeanne»",
+    "story": "Un mensaje de despedida. Una familia cree reconocer a un pariente: su testimonio se verificó antes de publicarse."
+   },
+   "ar": {
+    "title": "«وداعًا يا جان»",
+    "story": "رسالة وداع. تعتقد عائلة أنها تعرّفت على أحد أقاربها، وقد تم التحقق من شهادتها قبل نشرها."
+   }
+  }
+ },
+ {
+  "id": "jours",
+  "wall": "c18",
+  "graffiti": "|||||  |||||  |||",
+  "x": 640,
+  "y": 420,
+  "r": 0,
+  "size": 40,
+  "special": false,
+  "kind": "tally",
+  "label": "verifie",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "Des traits pour compter",
+    "story": "Treize traits gravés côte à côte : quelqu’un comptait ses jours d’enfermement."
+   },
+   "en": {
+    "title": "Marks to count",
+    "story": "Thirteen marks scratched side by side: someone was counting their days of imprisonment."
+   },
+   "es": {
+    "title": "Rayas para contar",
+    "story": "Trece rayas grabadas una al lado de otra: alguien contaba sus días de encierro."
+   },
+   "ar": {
+    "title": "خطوط للعدّ",
+    "story": "ثلاثة عشر خطًا محفورة جنبًا إلى جنب: كان أحدهم يعدّ أيام احتجازه."
+   }
+  },
+  "check": {
+   "by": "M. Benali",
+   "date": "2026-11-19",
+   "demo": true
+  }
+ },
+ {
+  "id": "paris11",
+  "wall": "c18",
+  "graffiti": "Paris 11e",
+  "x": 330,
+  "y": 560,
+  "r": 0.04,
+  "size": 32,
+  "special": false,
+  "kind": "text",
+  "label": "ia",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Paris 11e »",
+    "story": "Une adresse abîmée. L’IA propose « Paris 11e » : un historien doit encore vérifier."
+   },
+   "en": {
+    "title": "“Paris 11e”",
+    "story": "A damaged address. The AI suggests “Paris 11e”: a historian still has to check it."
+   },
+   "es": {
+    "title": "«París 11e»",
+    "story": "Una dirección dañada. La IA propone «París 11e»: un historiador aún debe verificarla."
+   },
+   "ar": {
+    "title": "«باريس الدائرة 11»",
+    "story": "عنوان تالف. يقترح الذكاء الاصطناعي «باريس الدائرة 11»، ولا يزال على مؤرّخ أن يتحقق منه."
+   }
+  },
+  "damaged": "Pa?is 1?e"
+ },
+ {
+  "id": "tenez",
+  "wall": "c18",
+  "graffiti": "Tenez bon",
+  "x": 1070,
+  "y": 520,
+  "r": -0.07,
+  "size": 32,
+  "special": false,
+  "kind": "text",
+  "label": "inconnu",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Tenez bon »",
+    "story": "Deux mots pour ceux qui arriveraient après. L’auteur est inconnu."
+   },
+   "en": {
+    "title": "“Hold on”",
+    "story": "Two words for those who would come next. The author is unknown."
+   },
+   "es": {
+    "title": "«Aguantad»",
+    "story": "Una palabra para quienes llegarían después. El autor es desconocido."
+   },
+   "ar": {
+    "title": "«اصمدوا»",
+    "story": "كلمة لمن سيأتي بعدهم. الكاتب مجهول."
+   }
+  }
+ },
+ {
+  "id": "marcel",
+  "wall": "c18",
+  "graffiti": "Marcel D.",
+  "x": 600,
+  "y": 150,
+  "r": 0.03,
+  "size": 34,
+  "special": false,
+  "kind": "text",
+  "label": "ia",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Ma?cel D. »",
+    "story": "Un prénom abîmé : « Marcel » ou « Marcelle » ? L’IA hésite. Aidez-nous à le lire."
+   },
+   "en": {
+    "title": "“Ma?cel D.”",
+    "story": "A damaged first name: “Marcel” or “Marcelle”? The AI is not sure. Help us read it."
+   },
+   "es": {
+    "title": "«Ma?cel D.»",
+    "story": "Un nombre dañado: ¿«Marcel» o «Marcelle»? La IA duda. Ayúdanos a leerlo."
+   },
+   "ar": {
+    "title": "«Ma?cel D.»",
+    "story": "اسم تالف: «مارسيل» للرجل أم «مارسيل» للمرأة؟ الذكاء الاصطناعي متردد. ساعدنا على قراءته."
+   }
+  },
+  "damaged": "Ma?cel D."
+ },
+ {
+  "id": "demain",
+  "wall": "c22",
+  "graffiti": "Départ demain",
+  "x": 300,
+  "y": 255,
+  "r": -0.05,
+  "size": 34,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Départ demain »",
+    "story": "Écrit la veille d’un convoi. Beaucoup de prisonniers quittaient le fort pour les camps."
+   },
+   "en": {
+    "title": "“Leaving tomorrow”",
+    "story": "Written the day before a convoy. Many prisoners left the fort for the camps."
+   },
+   "es": {
+    "title": "«Salida mañana»",
+    "story": "Escrito la víspera de un convoy. Muchos prisioneros salían del fuerte hacia los campos."
+   },
+   "ar": {
+    "title": "«الرحيل غدًا»",
+    "story": "كُتبت عشية قافلة. كان كثير من السجناء يغادرون الحصن نحو المعسكرات."
+   }
+  },
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-19",
+   "demo": true
+  }
+ },
+ {
+  "id": "ravens",
+  "wall": "c22",
+  "graffiti": "Ravensbrück ?",
+  "x": 930,
+  "y": 235,
+  "r": 0.05,
+  "size": 34,
+  "special": false,
+  "kind": "text",
+  "label": "ia",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Ravensbrück ? »",
+    "story": "Le nom d’un camp, avec un point d’interrogation. Savaient-elles où elles allaient ? Lecture à vérifier."
+   },
+   "en": {
+    "title": "“Ravensbrück?”",
+    "story": "The name of a camp, with a question mark. Did they know where they were going? Reading to be checked."
+   },
+   "es": {
+    "title": "«¿Ravensbrück?»",
+    "story": "El nombre de un campo, con un signo de interrogación. ¿Sabían adónde iban? Lectura por verificar."
+   },
+   "ar": {
+    "title": "«رافنسبروك؟»",
+    "story": "اسم معسكر مع علامة استفهام. هل كنّ يعرفن إلى أين يذهبن؟ قراءة بانتظار التحقق."
+   }
+  },
+  "damaged": "Rav?nsbr??k ?"
+ },
+ {
+  "id": "nantes",
+  "wall": "c22",
+  "graffiti": "Nantes, groupe de 12",
+  "x": 640,
+  "y": 410,
+  "r": 0,
+  "size": 32,
+  "special": false,
+  "kind": "text",
+  "label": "famille",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Nantes, groupe de 12 »",
+    "story": "Un groupe venu de Nantes. Une descendante a envoyé une photo du groupe, vérifiée par l’archiviste."
+   },
+   "en": {
+    "title": "“Nantes, group of 12”",
+    "story": "A group from Nantes. A descendant sent a photo of the group, checked by the archivist."
+   },
+   "es": {
+    "title": "«Nantes, grupo de 12»",
+    "story": "Un grupo venido de Nantes. Una descendiente envió una foto del grupo, verificada por la archivera."
+   },
+   "ar": {
+    "title": "«نانت، مجموعة من 12»",
+    "story": "مجموعة قادمة من نانت. أرسلت إحدى الحفيدات صورة للمجموعة، وتحققت منها أمينة الأرشيف."
+   }
+  }
+ },
+ {
+  "id": "enfants",
+  "wall": "c22",
+  "graffiti": "Embrassez les enfants",
+  "x": 330,
+  "y": 570,
+  "r": 0.04,
+  "size": 28,
+  "special": false,
+  "kind": "text",
+  "label": "inconnu",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« Embrassez les enfants »",
+    "story": "Une dernière pensée pour une famille. Personne ne sait qui l’a écrite."
+   },
+   "en": {
+    "title": "“Kiss the children”",
+    "story": "A last thought for a family. Nobody knows who wrote it."
+   },
+   "es": {
+    "title": "«Besad a los niños»",
+    "story": "Un último pensamiento para una familia. Nadie sabe quién lo escribió."
+   },
+   "ar": {
+    "title": "«قبّلوا الأطفال»",
+    "story": "فكرة أخيرة لعائلة. لا أحد يعرف من كتبها."
+   }
+  }
+ },
+ {
+  "id": "aout",
+  "wall": "c22",
+  "graffiti": "14 août",
+  "x": 1060,
+  "y": 480,
+  "r": -0.06,
+  "size": 34,
+  "special": false,
+  "kind": "text",
+  "label": "verifie",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« 14 août »",
+    "story": "Une date de l’été 1944, peu avant la libération de Paris. Les derniers départs ont lieu à ce moment-là."
+   },
+   "en": {
+    "title": "“14 August”",
+    "story": "A date in the summer of 1944, shortly before the liberation of Paris. The last departures happened around then."
+   },
+   "es": {
+    "title": "«14 de agosto»",
+    "story": "Una fecha del verano de 1944, poco antes de la liberación de París. Las últimas salidas ocurren en ese momento."
+   },
+   "ar": {
+    "title": "«14 أغسطس»",
+    "story": "تاريخ من صيف 1944، قبل تحرير باريس بقليل. في تلك الفترة كانت آخر عمليات الترحيل."
+   }
+  },
+  "check": {
+   "by": "Mme Durand",
+   "date": "2026-11-19",
+   "demo": true
+  }
+ },
+ {
+  "id": "rs",
+  "wall": "c22",
+  "graffiti": "R. & S.",
+  "x": 720,
+  "y": 615,
+  "r": 0.06,
+  "size": 32,
+  "special": false,
+  "kind": "text",
+  "label": "inconnu",
+  "real": false,
+  "i18n": {
+   "fr": {
+    "title": "« R. & S. »",
+    "story": "Deux initiales réunies. Deux amies, deux sœurs ? On ne sait pas encore."
+   },
+   "en": {
+    "title": "“R. & S.”",
+    "story": "Two initials together. Two friends, two sisters? We do not know yet."
+   },
+   "es": {
+    "title": "«R. & S.»",
+    "story": "Dos iniciales juntas. ¿Dos amigas, dos hermanas? Aún no se sabe."
+   },
+   "ar": {
+    "title": "«R. & S.»",
+    "story": "حرفان أولان معًا. صديقتان؟ أختان؟ لا نعرف بعد."
+   }
+  }
  }
 ]

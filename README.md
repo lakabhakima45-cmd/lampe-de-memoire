@@ -6,6 +6,28 @@ Projet de Master, Université Paris 8.
 
 ---
 
+## Nouveautés (fin décembre, 2)
+
+- **5 vrais graffitis sourcés** dans la casemate n°17 (noms des femmes de Rennes, deux Hollandais de Weert, un otage, les FTP de Crépy-en-Valois, « 17 / 18 »), avec la source en lien.
+- Fiche : encadré **« Vérifié par… le… · Source »** pour les messages réels ; encadré **« Exemple inventé »** pour les autres. Les casemates 18 et 22 sont signalées comme reconstituées.
+- Nouvelles pages **/verification** (le chemin d’une information, les étiquettes, les rôles, ce qui est vrai / exemple) et **/sources** (chiffres, liens vers les sources en ligne, livres).
+- **Son d’ambiance** fabriqué dans le navigateur (air, gouttes, écho) avec bouton Son dans la barre du haut ; petit carillon quand on trouve un message.
+- **Mon carnet** : récapitulatif des messages trouvés + « Laisser un mot de mémoire » (envoyé en vérification).
+- 32 tests.
+
+## Nouveautés (fin décembre)
+
+- Accueil : le mur éclairé par la lampe, en grand.
+- Panneau « Dossier n° 01 » : bouton d’entrée, question de départ, 3 étapes, liste des casemates.
+
+## Nouveautés (décembre)
+
+- **3 casemates à explorer** (n°17, n°18, n°22) avec un **plan du fort**, et **21 messages** au lieu de 9.
+- **Suivre une histoire** : deux parcours guidés (« Les femmes de Rennes », « Les otages de 1942 ») avec des indices d'un message à l'autre, d'une casemate à l'autre.
+- **Avant / Aujourd'hui** : sur chaque fiche, un curseur compare le message en 1944 (reconstitution) et aujourd'hui (abîmé).
+- **Aidez-nous à lire** : pour les messages abîmés, le visiteur propose sa lecture, qui part en validation chez le bon historien.
+- **Frise chronologique** sur la page L'histoire, et des chiffres sur l'accueil.
+
 ## Ce qu'il y a dans le site
 
 | Page | Adresse | Pour qui |
@@ -64,7 +86,7 @@ Comptes de démonstration (fictifs) pour les tests. Le mot de passe est `memoire
 npm test
 ```
 
-29 tests automatiques : mots-clés, choix du valideur (français, anglais, arabe, espagnol), valideur indisponible, égalité de score, spam, doublons, RGPD (e-mail sans accord refusé), connexion, création de compte et approbation, mot de passe faible refusé, blocage après 5 erreurs, changement de mot de passe, droits (un valideur ne peut pas valider la contribution d'un autre), publication seulement après validation, 1000 contributions simulées.
+32 tests automatiques : mots-clés, choix du valideur (français, anglais, arabe, espagnol), valideur indisponible, égalité de score, spam, doublons, RGPD (e-mail sans accord refusé), connexion, création de compte et approbation, mot de passe faible refusé, blocage après 5 erreurs, changement de mot de passe, droits (un valideur ne peut pas valider la contribution d'un autre), publication seulement après validation, 1000 contributions simulées.
 
 ## La règle de choix du valideur (server/logic.js)
 
